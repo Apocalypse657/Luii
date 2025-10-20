@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversaire épique Louis ! 🎉</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap');
+    body {
+        margin: 0;
+        font-family: 'Comic Neue', cursive;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        color: #fff;
+        text-align: center;
+        overflow-x: hidden;
+    }
+    h1 {
+        margin-top: 50px;
+        font-size: 3em;
+        text-shadow: 2px 2px #000;
+        animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+    .section {
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(0,0,0,0.3);
+        max-width: 800px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .cake {
+        margin: 30px auto;
+        width: 200px;
+        height: 200px;
+        cursor: pointer;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    button {
+        padding: 15px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        background: #ff6f61;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        margin: 10px;
+    }
+    button:hover { transform: scale(1.1); background: #ff3b2f; }
+    #confetti-canvas {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none; z-index: 9999;
+    }
+    .joke, .warning, .insult {
+        margin-top: 20px;
+        font-size: 1.3em;
+        color: #000;
+        background: #fff8;
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 15px;
+    }
+    img {
+        margin-top: 20px;
+        max-width: 80%;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+</style>
+</head>
+<body>
+<h1>Joyeux 15 ans Louis ! 🎉</h1>
+
+<div class="section">
+    <img id="cake-img" class="cake" src="https://i.postimg.cc/5NqK3Qd0/gateau-normal.png" alt="Gâteau" onclick="explodeCake()">
+    <p class="insult" id="cake-insult">Clique sur le gâteau, espèce de bouffon ! 🍰</p>
+</div>
+
+<div class="section">
+    <p class="warning">Louis, t’es officiellement encore plus con qu’hier 😎</p>
+    <p class="warning">Ton steak est périmé… RIP ton dîner 🥩💀</p>
+    <p class="warning">Le papillon rose va venir te chercher ce soir 🦋</p>
+</div>
+
+<div class="section">
+    <button onclick="showJoke()">Clique pour une blague ou une insulte</button>
+    <p class="joke" id="joke">😏</p>
+</div>
+
+<div class="section">
+    <h2>Photos fun de Louis 😈</h2>
+    <img src="https://i.postimg.cc/PqXjxZnd/Snapchat-1141001841.jpg" alt="Louis fun 1">
+    <img src="https://i.postimg.cc/65hwNzFH/Snapchat-2020263880.jpg" alt="Louis fun 2">
+    <img src="https://i.postimg.cc/hP2wrYHb/Snapchat-430953298.jpg" alt="Louis fun 3">
+    <img src="https://i.postimg.cc/cLVFkGTt/Screenshot-20240111-183006.jpg" alt="Louis fun 4">
+</div>
+
+<div class="section">
+    <h2>Surprises interactives !</h2>
+    <button onclick="alert('BOUM 💥 Le papillon rose t’a chopé !')">Attrape le papillon rose</button>
+    <button onclick="alert('Oops, le steak a explosé ! 🥩💥')">Explose le steak périmé</button>
+    <button onclick="alert('Tête de steak ! 😜')">Nouvelle insulte aléatoire</button>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+// Confettis
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+for(let i=0;i<250;i++){
+    confetti.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*6+4, d: Math.random()*50+10, color: `hsl(${Math.random()*360}, 100%, 50%)`, tilt: Math.random()*10-10});
+}
+
+function drawConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(f=>{
+        ctx.beginPath();
+        ctx.lineWidth = f.r/2;
+        ctx.strokeStyle = f.color;
+        ctx.moveTo(f.x+f.tilt+f.r/4,f.y);
+        ctx.lineTo(f.x+f.tilt,f.y+f.r);
+        ctx.stroke();
+    });
+    updateConfetti();
+}
+function updateConfetti(){
+    confetti.forEach(f=>{
+        f.y += Math.cos(f.d) + 2 + f.r/2;
+        f.x += Math.sin(f.d);
+        if(f.y>canvas.height){f.y=0;f.x=Math.random()*canvas.width;}
+    });
+}
+setInterval(drawConfetti,20);
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+// Blagues et insultes
+const jokes = [
+    "Pourquoi Louis ne peut jamais cacher ses secrets ? Parce qu'il les raconte à tout le monde ! 😏",
+    "Louis a mis son réveil pour 7h… il s’est réveillé à 19h 🫠",
+    "Louis a voulu faire du sport… mais le canapé a gagné 😂",
+    "Louis pense que Ctrl+Z annule ses bêtises dans la vraie vie 😎",
+    "Le papillon rose rigole de toi derrière ton dos 🦋",
+];
+const insults = [
+    "Espèce de bouffon ! 🤪",
+    "Tête de steak 🥩",
+    "Petit clown maladroit 🤡",
+    "Cornichon volant 🥒",
+    "Sac à con 😝"
+];
+function showJoke(){
+    const joke = jokes[Math.floor(Math.random()*jokes.length)];
+    const insult = insults[Math.floor(Math.random()*insults.length)];
+    document.getElementById('joke').innerText = joke + " | " + insult;
+}
+
+// Gâteau explosif
+function explodeCake(){
+    const cake = document.getElementById('cake-img');
+    cake.src = "https://i.postimg.cc/kG6csy7K/gateau-explose.png"; // Image gâteau explosé
+    confetti.push({x: window.innerWidth/2, y: window.innerHeight/2, r: 50, d: 0, color: "hotpink", tilt: 0});
+    document.getElementById('cake-insult').innerText = "Trop con pour survivre au gâteau 😜";
+}
+</script>
+</body>
+</html>
